@@ -1,0 +1,7 @@
+const fs=require("node:fs"), path=require("node:path")
+if(!process.argv[2])throw Error("Cần đường dẫn thư mục mới")
+const dst=path.resolve(process.argv[2])
+const root=path.resolve(__dirname,"..")
+if(fs.existsSync(dst)||dst.startsWith(root+path.sep))throw Error("Chọn thư mục mới bên ngoài skill")
+fs.cpSync(path.join(root,"assets","starter"),dst,{recursive:true,force:false,errorOnExist:true})
+console.log("Đã tạo "+dst)
